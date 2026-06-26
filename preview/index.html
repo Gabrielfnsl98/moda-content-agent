@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Content Studio · Moda in Pelle &amp; Shoon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4efe8; --panel:#fffdfa; --ink:#1f1c18; --soft:#8c8478; --faint:#b6ae9f;
+    --line:#e8e1d4; --line-2:#efe9de; --accent:#9a7c4f; --accent-deep:#7c6038;
+    --blog:#5f6b64; --product:#8a6f4a; --email:#9a6457;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.6 "Inter",-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; }
+  .serif{ font-family:"Cormorant Garamond",Georgia,serif; }
+  .kicker{ font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+  .label{ font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--soft); font-weight:600; }
+
+  header{ background:var(--panel); border-bottom:1px solid var(--line); padding:20px 34px;
+    display:flex; align-items:flex-end; gap:18px; flex-wrap:wrap; position:sticky; top:0; z-index:6; }
+  header .brand .kicker{ margin-bottom:4px; }
+  header h1{ font-family:"Cormorant Garamond",Georgia,serif; font-weight:600; font-size:30px;
+    line-height:1; margin:0; letter-spacing:.01em; }
+  header .tagline{ color:var(--soft); font-size:13px; margin-top:5px; }
+  header .spacer{ flex:1; }
+  .badge{ font-size:11px; letter-spacing:.04em; color:var(--accent-deep); background:#f3ebdd;
+    border:1px solid #e6d8bf; padding:5px 12px; border-radius:2px; }
+  .controls{ display:flex; gap:8px; }
+
+  button{ font:inherit; cursor:pointer; }
+  .btn{ background:transparent; border:1px solid var(--ink); color:var(--ink);
+    padding:9px 16px; border-radius:2px; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    font-weight:600; transition:.18s; }
+  .btn:hover{ background:var(--ink); color:var(--panel); }
+  .btn.solid{ background:var(--ink); color:var(--panel); }
+  .btn.solid:hover{ background:#000; }
+  .btn.ghost{ border-color:var(--line); color:var(--soft); }
+  .btn.ghost:hover{ background:var(--ink); color:var(--panel); border-color:var(--ink); }
+  .btn.gold{ border-color:var(--accent); color:var(--accent-deep); }
+  .btn.gold:hover{ background:var(--accent); color:#fff; border-color:var(--accent); }
+  .btn.sm{ padding:6px 12px; font-size:10px; }
+  .btn:disabled{ opacity:.4; cursor:default; }
+
+  main{ display:grid; grid-template-columns:340px 1fr; gap:30px; padding:30px 34px 50px; align-items:start; max-width:1500px; margin:0 auto; }
+  @media (max-width:1040px){ main{ grid-template-columns:1fr; } }
+
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:3px; padding:22px; margin-bottom:22px; }
+  .panel-h{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:16px; }
+  .panel-h .n{ font-family:"Cormorant Garamond",serif; font-size:13px; color:var(--faint); }
+  .calendar{ position:sticky; top:96px; }
+
+  .cal-item{ padding:15px 0; border-top:1px solid var(--line-2); }
+  .cal-item:first-of-type{ border-top:0; }
+  .cal-item .top{ display:flex; align-items:center; gap:10px; margin-bottom:3px; }
+  .cal-item .date{ font-family:"Cormorant Garamond",serif; font-size:18px; color:var(--ink); min-width:54px; }
+  .tag{ font-size:10px; letter-spacing:.1em; text-transform:uppercase; padding:2px 9px; border-radius:2px; border:1px solid var(--line); color:var(--soft); }
+  .tag.mip{ background:#f4ecdd; border-color:#e7d8bd; color:#7c6038; }
+  .tag.shoon{ background:#edefec; border-color:#dde2dc; color:#4f5a52; }
+  .cal-item .title{ font-family:"Cormorant Garamond",serif; font-size:20px; line-height:1.2; margin:2px 0 3px; }
+  .cal-item .fmt{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); margin-bottom:10px; }
+  .cal-item.done{ opacity:.5; }
+
+  label.f{ display:block; margin:14px 0 5px; }
+  input,textarea,select{ width:100%; padding:10px 11px; border:1px solid var(--line); border-radius:2px;
+    font:inherit; background:#fffdfa; color:var(--ink); }
+  input:focus,textarea:focus{ outline:none; border-color:var(--accent); }
+  textarea{ min-height:62px; resize:vertical; }
+  .brandsel{ display:flex; gap:8px; }
+  .brandsel button{ flex:1; padding:10px; border:1px solid var(--line); background:#fffdfa; border-radius:2px;
+    font-family:"Cormorant Garamond",serif; font-size:16px; }
+  .brandsel button.active{ border-color:var(--accent); background:#f4ecdd; }
+  .checks label{ display:flex; align-items:center; gap:8px; margin:7px 0; font-size:14px; }
+  .checks input{ width:auto; accent-color:var(--accent); }
+  .hide{ display:none !important; }
+
+  .board{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  @media (max-width:1240px){ .board{ grid-template-columns:1fr; } }
+  .col{ background:var(--panel); border:1px solid var(--line); border-radius:3px; overflow:hidden; }
+  .col .colhead{ padding:18px 18px 16px; border-top:3px solid var(--c,#999); }
+  .col .colhead .ch{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--c); font-weight:600; }
+  .col .colhead .sys{ font-family:"Cormorant Garamond",serif; font-size:21px; margin:5px 0 2px; }
+  .col .colhead .lands{ font-size:12px; color:var(--soft); }
+  .col .colhead .conn{ font-size:11px; color:var(--faint); font-style:italic; margin-top:7px;
+    padding-top:8px; border-top:1px solid var(--line-2); }
+  .col .body{ padding:16px; display:flex; flex-direction:column; gap:14px; }
+  .empty{ color:var(--faint); font-size:13px; text-align:center; padding:30px 10px; font-style:italic; font-family:"Cormorant Garamond",serif; }
+
+  .draft{ border:1px solid var(--line); border-radius:3px; padding:15px; background:#fffdfa; }
+  .draft.new{ animation:rise .9s ease; }
+  @keyframes rise{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:none; } }
+  .draft .dhead{ display:flex; align-items:center; gap:9px; margin-bottom:9px; }
+  .draft .dtitle{ font-family:"Cormorant Garamond",serif; font-size:19px; line-height:1.2; flex:1; }
+  .status{ font-size:10px; letter-spacing:.1em; text-transform:uppercase; padding:3px 9px; border-radius:2px; }
+  .status.draft{ background:#f1ede5; color:var(--soft); }
+  .status.approved{ background:#eef2ea; color:#5f7256; border:1px solid #d9e3d2; }
+  .draft pre{ white-space:pre-wrap; word-wrap:break-word; margin:10px 0; max-height:188px; overflow:auto;
+    background:#faf6ef; border:1px solid var(--line-2); border-radius:2px; padding:13px;
+    font:13.5px/1.6 "Inter",sans-serif; color:#33302a; }
+  .draft textarea{ min-height:168px; font:13.5px/1.6 "Inter",sans-serif; }
+  .draft .actions{ display:flex; gap:8px; flex-wrap:wrap; }
+  .meta{ font-size:11px; color:var(--faint); margin-top:9px; letter-spacing:.02em; }
+
+  footer{ text-align:center; color:var(--faint); font-size:12px; padding:14px 34px 40px; font-style:italic; font-family:"Cormorant Garamond",serif; }
+
+  .overlay{ position:fixed; inset:0; background:rgba(31,28,24,.42); backdrop-filter:blur(2px);
+    display:flex; align-items:flex-start; justify-content:center; padding:6vh 20px; z-index:50; overflow:auto; }
+  .modal{ background:var(--panel); border:1px solid var(--line); border-radius:4px; width:480px; max-width:100%;
+    box-shadow:0 24px 60px rgba(31,28,24,.22); animation:rise .28s ease; }
+  .modal-h{ display:flex; align-items:center; justify-content:space-between; padding:20px 24px 14px; border-bottom:1px solid var(--line-2); }
+  .modal-h .x{ background:none; border:0; font-size:24px; line-height:1; color:var(--faint); cursor:pointer; padding:0 4px; }
+  .modal-h .x:hover{ color:var(--ink); }
+  .modal-body{ padding:8px 24px 18px; }
+  .modal-f{ display:flex; gap:10px; justify-content:flex-end; padding:14px 24px 20px; border-top:1px solid var(--line-2); }
+  .grid2{ display:flex; gap:12px; }
+  .grid2 > div{ flex:1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="kicker">Founder OS · Content Studio</div>
+    <h1>Moda in Pelle <span style="color:var(--faint);font-style:italic;">&amp;</span> Shoon</h1>
+    <div class="tagline">One brief. Three on-brand drafts. Routed to where they belong.</div>
+  </div>
+  <span class="spacer"></span>
+  <span class="badge">Preview · nothing is published</span>
+  <div class="controls">
+    <button class="btn ghost sm" data-action="toggle-new">New brief</button>
+    <button class="btn ghost sm" data-action="gen-all">Generate week</button>
+    <button class="btn ghost sm" data-action="reset">Reset</button>
+  </div>
+</header>
+
+<main>
+  <div>
+    <section class="panel calendar">
+      <div class="panel-h"><span class="label">Content calendar</span><span class="n">planned</span></div>
+      <div id="cal"></div>
+    </section>
+  </div>
+
+  <section>
+    <div class="panel-h"><span class="label">Destinations · drafts arrive here for review and approval</span></div>
+    <div class="board">
+      <div class="col" id="col-wordpress"><div class="colhead"></div><div class="body"></div></div>
+      <div class="col" id="col-shopify"><div class="colhead"></div><div class="body"></div></div>
+      <div class="col" id="col-email"><div class="colhead"></div><div class="body"></div></div>
+    </div>
+  </section>
+</main>
+<footer>A preview of the Founder OS content production agent. Demo drafts are written offline from each brand voice; the live build uses an AI model trained on each brand's approved copy.</footer>
+
+<div class="overlay hide" id="overlay">
+  <div class="modal" id="modal">
+    <div class="modal-h">
+      <span class="label">Write your own brief</span>
+      <button class="x" data-action="close-new" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <label class="f label">Brand voice</label>
+      <div class="brandsel" id="brandsel">
+        <button type="button" data-brand="moda-in-pelle" class="active">Moda in Pelle</button>
+        <button type="button" data-brand="shoon">Shoon</button>
+      </div>
+      <label class="f label">Title or subject</label>
+      <input id="f-title" placeholder="How to Style Ankle Boots" />
+      <div class="grid2">
+        <div><label class="f label">Product (optional)</label><input id="f-product" placeholder="Panay Dark Brown Boot" /></div>
+        <div><label class="f label">Season</label><input id="f-season" placeholder="AW26" /></div>
+      </div>
+      <label class="f label">Offer (used verbatim)</label>
+      <input id="f-offer" placeholder="20% off, code AW20" />
+      <label class="f label">Key points (one per line)</label>
+      <textarea id="f-keypoints" placeholder="Gorgeous leather&#10;Comfort by Design&#10;Day to night"></textarea>
+      <label class="f label">Notes</label>
+      <textarea id="f-notes" placeholder="Tone, occasion, anything else"></textarea>
+      <label class="f label">Formats</label>
+      <div class="checks" id="f-types">
+        <label><input type="checkbox" value="blog-post" checked /> Editorial blog post</label>
+        <label><input type="checkbox" value="promo-email" checked /> Promotional email</label>
+        <label><input type="checkbox" value="product-description" checked /> Product description</label>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn ghost" data-action="close-new">Cancel</button>
+      <button class="btn solid" data-action="gen-custom">Generate drafts</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const BRANDS = {
+  'moda-in-pelle': {
+    id:'moda-in-pelle', label:'Moda in Pelle',
+    signaturePhrases:['crafted with care','affordable luxury','effortless elegance','comfort by design','an everyday hero','British craft, Italian quality'],
+    vocabularyPrefer:['crafted','gorgeous leather','elevated','timeless','effortless','covetable','season-spanning','comfort'],
+    signoff:'Discover the collection at modainpelle.com',
+  },
+  'shoon': {
+    id:'shoon', label:'Shoon',
+    signaturePhrases:['made to move','quietly confident','wear-everywhere ease','untamed, understated','comfort without compromise','from city to coast'],
+    vocabularyPrefer:['easy','tactile','natural','considered','versatile','grounded','lived-in','effortless'],
+    signoff:'Explore Shoon at modainpelle.com/shoon',
+  },
+};
+const TYPE_LABELS = {
+  'blog-post':'Editorial blog post', 'promo-email':'Promotional email', 'product-description':'Product description',
+};
+const COLS = {
+  wordpress:{ el:'col-wordpress', ch:'Editorial', sys:'Be Inspired', lands:'WordPress · Posts, Drafts', conn:'Connects to WordPress REST API as a draft post', accent:'#5f6b64', statusApproved:'Scheduled' },
+  shopify:{ el:'col-shopify', ch:'Commerce', sys:'Product page', lands:'Shopify or Visualsoft · unpublished', conn:'Connects to Shopify Admin API or CSV import', accent:'#8a6f4a', statusApproved:'Ready to sync' },
+  email:{ el:'col-email', ch:'Lifecycle', sys:'Email campaign', lands:'Klaviyo or Dotdigital · Drafts', conn:'Connects to the email platform as a campaign draft', accent:'#9a6457', statusApproved:'Scheduled' },
+};
+const CALENDAR = [
+  { id:'cal-001', date:'29 Jun', brand:'moda-in-pelle', type:'blog-post', title:'Tan Sandals', season:'SS26',
+    keyPoints:['Tan goes with everything from denim to occasionwear','Comfort by Design and Moda Foam for all-day wear','Wedge or flat: choosing the right heel','From holiday to garden party'],
+    notes:'British summer and holiday mood.' },
+  { id:'cal-002', date:'30 Jun', brand:'moda-in-pelle', type:'promo-email', title:'June Summer Sale', season:'SS26',
+    offer:'Up to 50% off plus a 3 FOR 2 event. Use code 3FOR2. Free UK delivery over £70.',
+    keyPoints:['Hundreds of styles reduced','Sandals, shoes, trainers, bags and accessories','Comfort-led new-season heroes','Pay over time with Klarna'] },
+  { id:'cal-003', date:'01 Jul', brand:'moda-in-pelle', type:'product-description', title:'Prinia Tan Leather Heeled Sandal', product:'Prinia Tan Leather Heeled Sandal', season:'SS26',
+    keyPoints:['Soft tan leather upper','Comfort sock footbed','Block heel for all-day stability','Day to night versatility'] },
+  { id:'cal-004', date:'02 Jul', brand:'shoon', type:'blog-post', title:'Easy Summer Trainers', season:'SS26',
+    keyPoints:['Made to move from city to coast','Natural materials and tactile texture','Pairs with denim and linen','Comfort without compromise'] },
+  { id:'cal-005', date:'03 Jul', brand:'shoon', type:'product-description', title:'Abbee Brown Suede Trainer', product:'Abbee Brown Suede Trainer', season:'SS26',
+    keyPoints:['Soft brown suede upper','Moda Foam cushioned footbed','Lightweight, walkable sole','Works with denim, dresses and tailoring'] },
+  { id:'cal-006', date:'04 Jul', brand:'shoon', type:'promo-email', title:'Untamed Weekend', season:'SS26',
+    offer:'20% off selected Shoon. Code WEEKEND. Ends Sunday.',
+    keyPoints:['New-season comfort-led styles','Made to move','From city to coast'] },
+];
+
+/* ============================================================
+   GENERATOR (offline, on-brand, no dashes)
+   ============================================================ */
+function pick(a,i){ return a[i % a.length]; }
+function titleCase(s){ return String(s||'').split(' ').map(w=>w?w[0].toUpperCase()+w.slice(1):w).join(' '); }
+function subjectOf(b,f){ return b.title || b.product || f; }
+
+function blogPost(brand, brief){
+  const isShoon = brand.id==='shoon';
+  const topic = subjectOf(brief,"This Season's Edit");
+  const season = brief.season ? ' for '+brief.season : '';
+  const points = (brief.keyPoints&&brief.keyPoints.length)?brief.keyPoints:['Find your silhouette','Build around neutrals','Add one statement piece'];
+  const title = isShoon ? titleCase(topic)+': An Easy Edit Made to Move' : 'How to Style '+titleCase(topic)+': A Guide to Effortless Elegance';
+  const intro = isShoon
+    ? 'Some pieces simply slip into your life. '+titleCase(topic)+season+' is one of them. Quietly confident, endlessly wearable, made for the days that take you from city to coast. Here is how we would style it.'
+    : 'There is something quietly covetable about '+topic.toLowerCase()+season+'. Crafted with care and designed for real life, this is the kind of piece that earns its place in your wardrobe season after season. Here is how to wear it with ease.';
+  const modaOpeners=['Start here.','Then build outward.','Keep it simple.','Trust the detail.','Finish with confidence.'];
+  const shoonOpeners=['Keep it grounded.','Let texture lead.','Stay easy.','Move freely.','Wear it your way.'];
+  const sections = points.slice(0,5).map((p,i)=>{
+    const body = isShoon
+      ? pick(shoonOpeners,i)+' '+titleCase(p)+' works because it never tries too hard. Natural texture, easy lines, comfort you forget you are wearing.'
+      : pick(modaOpeners,i)+' '+titleCase(p)+' pairs beautifully with pieces you already love. Let the '+pick(brand.vocabularyPrefer,i)+' detail and that '+pick(brand.signaturePhrases,i)+' feeling carry the look.';
+    return '## '+titleCase(p)+'\n'+body;
+  }).join('\n\n');
+  const close = isShoon ? 'Considered comfort, contemporary ease. '+brand.signoff+'.' : 'Ready to make it yours? '+brand.signoff+'.';
+  const meta = isShoon
+    ? 'Meta: '+titleCase(topic)+' styling ideas from Shoon. Easy, tactile, made to move. Explore the edit.'
+    : 'Meta: How to style '+topic.toLowerCase()+' with effortless elegance. Affordable luxury, crafted with care by Moda in Pelle.';
+  return '# '+title+'\n\n'+intro+'\n\n'+sections+'\n\n'+close+'\n\n'+meta.slice(0,165);
+}
+function promoEmail(brand, brief){
+  const isShoon = brand.id==='shoon';
+  const event = subjectOf(brief,'The Seasonal Event');
+  const offer = brief.offer || null;
+  const points = (brief.keyPoints&&brief.keyPoints.length)?brief.keyPoints:['New-season styles','Comfort-led design','Limited time only'];
+  const subjectLine = isShoon ? 'Made to move, now on' : titleCase(event)+' is here';
+  const preheader = isShoon ? 'Easy, tactile, wear-everywhere styles for a little less.' : 'Affordable luxury, crafted with care. Worth a look.';
+  const opening = isShoon
+    ? 'Quietly confident styles, ready when you are. '+titleCase(event)+' brings comfort-led pieces that go everywhere, without the fuss.'
+    : 'Elegance need not wait. '+titleCase(event)+' brings together our most covetable, comfort-led styles. The everyday heroes you will reach for again and again.';
+  const bullets = points.slice(0,4).map(p=>'• '+titleCase(p)).join('\n');
+  const cta = isShoon ? 'Shop Shoon' : 'Shop the Event';
+  const finePrint = offer ? offer : 'While stocks last. Selected lines.';
+  return ['Subject: '+subjectLine,'Preheader: '+preheader,'','## '+titleCase(event),opening,'',bullets,'','[ '+cta+' ]','',finePrint].join('\n');
+}
+function productDescription(brand, brief){
+  const isShoon = brand.id==='shoon';
+  const name = subjectOf(brief,'The Style');
+  const points = (brief.keyPoints&&brief.keyPoints.length)?brief.keyPoints
+    : (isShoon?['Soft natural upper','Cushioned, walkable sole','Pairs with everything']:['Gorgeous leather upper','Comfort by Design cushioning','Elegant, season-spanning shape']);
+  const headline = isShoon ? titleCase(name)+', wear-everywhere ease' : titleCase(name)+', effortless and elevated';
+  const lead = isShoon
+    ? titleCase(name)+' is relaxed, tactile and made to move. The kind of style you slip on without a second thought and wear from morning to last light.'
+    : titleCase(name)+' is the everyday hero your wardrobe has been missing. Finished in gorgeous leather, it brings British craft and Italian quality to every step, with comfort built in.';
+  const bullets = points.slice(0,5).map(p=>'• '+titleCase(p)).join('\n');
+  const styling = isShoon ? 'Style it with denim, knitwear and a weekend bag.' : 'Style it with tailored trousers by day, a slip dress by night.';
+  const meta = isShoon
+    ? 'Meta: '+titleCase(name)+' from Shoon. Comfortable, versatile, made to move. Shop now.'
+    : 'Meta: '+titleCase(name)+' by Moda in Pelle. Affordable luxury in gorgeous leather, with comfort by design.';
+  return ['# '+headline,'',lead,'',"Why you'll love it",bullets,'',styling,'',meta.slice(0,165)].join('\n');
+}
+function generate(brandId, type, brief){
+  const brand = BRANDS[brandId];
+  if (type==='blog-post') return blogPost(brand, brief);
+  if (type==='promo-email') return promoEmail(brand, brief);
+  return productDescription(brand, brief);
+}
+
+/* ============================================================
+   STORE + UI
+   ============================================================ */
+let seq = 0; const drafts = []; let generated = new Set(); let customBrand = 'moda-in-pelle';
+function esc(s){ return String(s).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function brandClass(b){ return b==='shoon'?'shoon':'mip'; }
+function brandShort(b){ return b==='shoon'?'Shoon':'Moda'; }
+function destColOf(t){ return t==='blog-post'?'wordpress':(t==='product-description'?'shopify':'email'); }
+function addDraft(brandId, type, text, title){
+  seq++; const rec={ id:'d'+seq, brand:brandId, type, typeLabel:TYPE_LABELS[type], title:title||'', text, status:'draft' };
+  drafts.push(rec); return rec;
+}
+function initColumns(){
+  for (const c of Object.values(COLS)){
+    const head = document.querySelector('#'+c.el+' .colhead');
+    head.style.setProperty('--c', c.accent);
+    head.innerHTML = '<div class="ch">'+c.ch+'</div><div class="sys">'+c.sys+'</div><div class="lands">'+c.lands+'</div><div class="conn">'+c.conn+'</div>';
+  }
+}
+function renderCalendar(){
+  const el = document.getElementById('cal'); el.innerHTML='';
+  for (const it of CALENDAR){
+    const div = document.createElement('div');
+    div.className = 'cal-item'+(generated.has(it.id)?' done':'');
+    div.innerHTML =
+      '<div class="top"><span class="date">'+it.date+'</span><span class="tag '+brandClass(it.brand)+'">'+brandShort(it.brand)+'</span></div>'+
+      '<div class="title">'+esc(it.title)+'</div>'+
+      '<div class="fmt">'+TYPE_LABELS[it.type]+'</div>'+
+      '<button class="btn '+(generated.has(it.id)?'ghost sm':'gold sm')+'" data-gen="'+it.id+'">'+(generated.has(it.id)?'Regenerate':'Generate draft')+'</button>';
+    el.appendChild(div);
+  }
+}
+function draftCard(d, isNew){
+  const col = COLS[destColOf(d.type)];
+  const statusLabel = d.status==='approved' ? col.statusApproved : 'Draft';
+  const div = document.createElement('div');
+  div.className='draft'+(isNew?' new':''); div.id=d.id;
+  div.innerHTML =
+    '<div class="dhead"><span class="tag '+brandClass(d.brand)+'">'+brandShort(d.brand)+'</span>'+
+    '<span class="dtitle">'+esc(d.title||d.typeLabel)+'</span>'+
+    '<span class="status '+d.status+'">'+statusLabel+'</span></div>'+
+    '<pre>'+esc(d.text)+'</pre>'+
+    '<div class="actions"><button class="btn ghost sm" data-edit="'+d.id+'">Edit</button>'+
+    '<button class="btn ghost sm" data-copy="'+d.id+'">Copy</button>'+
+    '<button class="btn gold sm" data-approve="'+d.id+'" '+(d.status==='approved'?'disabled':'')+'>'+(d.status==='approved'?'Approved':'Approve')+'</button></div>'+
+    '<div class="meta">Demo draft, written offline · '+d.typeLabel+'</div>';
+  return div;
+}
+function renderBoard(newId){
+  for (const c of Object.values(COLS)) document.querySelector('#'+c.el+' .body').innerHTML='';
+  const counts={wordpress:0,shopify:0,email:0};
+  for (const d of drafts){ const col=destColOf(d.type); counts[col]++; document.querySelector('#'+COLS[col].el+' .body').appendChild(draftCard(d, d.id===newId)); }
+  for (const [k,c] of Object.entries(COLS)) if(!counts[k]) document.querySelector('#'+c.el+' .body').innerHTML='<div class="empty">No drafts yet. Generate from the calendar or write your own brief.</div>';
+}
+function scrollToEl(id){ const el=document.getElementById(id); if(el && typeof el.scrollIntoView==='function'){ try{ el.scrollIntoView({behavior:'smooth',block:'center'}); }catch(_){} } }
+function openNew(){ document.getElementById('overlay').classList.remove('hide'); }
+function closeNew(){ document.getElementById('overlay').classList.add('hide'); }
+function generateCustom(){
+  const val=id=>document.getElementById(id).value.trim();
+  const lines=id=>document.getElementById(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const types=[...document.querySelectorAll('#f-types input:checked')].map(i=>i.value);
+  if(!types.length){ alert('Choose at least one format.'); return false; }
+  const brief={ title:val('f-title'), product:val('f-product'), season:val('f-season'), offer:val('f-offer'), keyPoints:lines('f-keypoints'), notes:val('f-notes') };
+  let last; for (const t of types){ last=addDraft(customBrand,t,generate(customBrand,t,brief),brief.title); }
+  renderBoard(last.id); scrollToEl(last.id);
+}
+
+/* one delegated handler for everything: no fragile per-id attach order */
+document.addEventListener('click', (e)=>{
+  if (e.target.id==='overlay'){ closeNew(); return; }   // backdrop click only
+  const act=e.target.closest('[data-action]');
+  if (act){
+    const a=act.dataset.action;
+    if (a==='toggle-new'){ openNew(); return; }
+    if (a==='close-new'){ closeNew(); return; }
+    if (a==='gen-all'){ for (const it of CALENDAR){ addDraft(it.brand,it.type,generate(it.brand,it.type,it),it.title); generated.add(it.id); } renderCalendar(); renderBoard(); return; }
+    if (a==='reset'){ drafts.length=0; seq=0; generated=new Set(); renderCalendar(); renderBoard(); return; }
+    if (a==='gen-custom'){ if(generateCustom()!==false) closeNew(); return; }
+  }
+  const b=e.target.closest('button[data-brand]');
+  if (b){ customBrand=b.dataset.brand; [...b.parentElement.children].forEach(x=>x.classList.toggle('active', x===b)); return; }
+  const gen=e.target.closest('[data-gen]');
+  if (gen){ const it=CALENDAR.find(c=>c.id===gen.dataset.gen); const rec=addDraft(it.brand,it.type,generate(it.brand,it.type,it),it.title);
+    generated.add(it.id); renderCalendar(); renderBoard(rec.id); scrollToEl(rec.id); return; }
+  const ap=e.target.closest('[data-approve]');
+  if (ap){ const d=drafts.find(x=>x.id===ap.dataset.approve); if(d) d.status='approved'; renderBoard(); return; }
+  const cp=e.target.closest('[data-copy]');
+  if (cp){ const d=drafts.find(x=>x.id===cp.dataset.copy); try{ navigator.clipboard.writeText(d.text); }catch(_){} cp.textContent='Copied'; setTimeout(()=>cp.textContent='Copy',1200); return; }
+  const ed=e.target.closest('[data-edit]');
+  if (ed){ const card=document.getElementById(ed.dataset.edit); if(card.querySelector('textarea'))return;
+    const pre=card.querySelector('pre'); const ta=document.createElement('textarea'); ta.value=pre.textContent;
+    pre.replaceWith(ta); ed.textContent='Save'; ed.dataset.save=ed.dataset.edit; delete ed.dataset.edit; return; }
+  const sv=e.target.closest('[data-save]');
+  if (sv){ const d=drafts.find(x=>x.id===sv.dataset.save); const ta=document.getElementById(sv.dataset.save).querySelector('textarea'); d.text=ta.value; renderBoard(); return; }
+});
+initColumns(); renderCalendar(); renderBoard();
+</script>
+</body>
+</html>
