@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Content Production Agent — Moda in Pelle &amp; Shoon</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#6b6b6b; --line:#e6e2dc; --bg:#faf8f5; --accent:#8a6d3b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:28px 24px; border-bottom:1px solid var(--line); background:#fff; }
+  header h1 { margin:0; font-size:20px; letter-spacing:.5px; font-weight:600; }
+  header p { margin:4px 0 0; color:var(--muted); font-size:14px; }
+  .mode { display:inline-block; margin-top:8px; padding:2px 10px; border-radius:999px; font-size:12px; border:1px solid var(--line); color:var(--muted); }
+  main { max-width:1100px; margin:0 auto; padding:24px; display:grid; grid-template-columns: 360px 1fr; gap:24px; }
+  @media (max-width:860px){ main{ grid-template-columns:1fr; } }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; }
+  label { display:block; font-size:13px; font-weight:600; margin:12px 0 4px; }
+  input, textarea, select { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  textarea { min-height:80px; resize:vertical; }
+  .row { display:flex; gap:10px; }
+  .row > * { flex:1; }
+  .brands { display:flex; gap:8px; margin-top:6px; }
+  .brands button { flex:1; padding:10px; border:1px solid var(--line); background:#fff; border-radius:8px; cursor:pointer; font:inherit; }
+  .brands button.active { border-color:var(--accent); background:#f3ecdf; font-weight:600; }
+  .types { margin-top:6px; }
+  .types label { display:flex; align-items:center; gap:8px; font-weight:400; margin:6px 0; cursor:pointer; }
+  .types input { width:auto; }
+  .go { margin-top:18px; width:100%; padding:12px; border:0; border-radius:8px; background:var(--ink); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+  .go:disabled { opacity:.5; cursor:default; }
+  .draft { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+  .draft h3 { margin:0 0 4px; font-size:15px; }
+  .draft .tag { font-size:12px; color:var(--muted); margin-bottom:10px; }
+  .draft pre { white-space:pre-wrap; word-wrap:break-word; font:inherit; margin:0; }
+  .copy { float:right; font-size:12px; padding:4px 10px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  .empty { color:var(--muted); text-align:center; padding:60px 20px; }
+  .hint { color:var(--muted); font-size:12px; margin-top:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Content Production Agent</h1>
+  <p>One brief → three on-brand first drafts. Moda in Pelle &amp; Shoon.</p>
+  <span class="mode" id="mode">checking…</span>
+</header>
+<main>
+  <form class="card" id="form">
+    <label>Brand voice</label>
+    <div class="brands" id="brands">
+      <button type="button" data-brand="moda-in-pelle" class="active">Moda in Pelle</button>
+      <button type="button" data-brand="shoon">Shoon</button>
+    </div>
+
+    <label>Working title / subject</label>
+    <input id="title" placeholder="e.g. How to Style Tan Sandals" />
+
+    <label>Product / style (optional)</label>
+    <input id="product" placeholder="e.g. Prinia Tan Leather Heeled Sandal" />
+
+    <div class="row">
+      <div>
+        <label>Season / context</label>
+        <input id="season" placeholder="SS26" />
+      </div>
+      <div>
+        <label>Goal</label>
+        <input id="goal" placeholder="Drive blog → PDP" />
+      </div>
+    </div>
+
+    <label>Offer / promo terms (used verbatim)</label>
+    <input id="offer" placeholder="Up to 50% off · code 3FOR2 · ends Sunday" />
+
+    <label>Key points (one per line)</label>
+    <textarea id="keyPoints" placeholder="Gorgeous leather upper&#10;Comfort by Design cushioning&#10;Day-to-night versatility"></textarea>
+
+    <label>Rough notes</label>
+    <textarea id="notes" placeholder="Anything else — tone, occasion, links…"></textarea>
+
+    <label>Formats</label>
+    <div class="types" id="types">
+      <label><input type="checkbox" value="blog-post" checked /> Editorial blog post ("Be Inspired")</label>
+      <label><input type="checkbox" value="promo-email" checked /> Promotional email</label>
+      <label><input type="checkbox" value="product-description" checked /> Product description</label>
+    </div>
+
+    <button class="go" id="go" type="submit">Generate drafts</button>
+    <div class="hint">Drafts are first drafts for human review &amp; refinement.</div>
+  </form>
+
+  <section id="results">
+    <div class="empty">Fill in the brief and generate three drafts in the chosen brand voice.</div>
+  </section>
+</main>
+
+<script>
+  let brand = 'moda-in-pelle';
+  const brandsEl = document.getElementById('brands');
+  brandsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-brand]');
+    if (!btn) return;
+    brand = btn.dataset.brand;
+    [...brandsEl.children].forEach((b) => b.classList.toggle('active', b === btn));
+  });
+
+  fetch('/status').then(r => r.json()).then(d => {
+    document.getElementById('mode').textContent =
+      d.mode === 'live' ? 'Live · Anthropic API' : 'Demo mode · offline drafts';
+  });
+
+  function brief() {
+    const lines = (id) => document.getElementById(id).value.split('\n').map(s => s.trim()).filter(Boolean);
+    const val = (id) => document.getElementById(id).value.trim();
+    return {
+      title: val('title'), product: val('product'), season: val('season'),
+      goal: val('goal'), offer: val('offer'), notes: val('notes'),
+      keyPoints: lines('keyPoints'),
+    };
+  }
+
+  document.getElementById('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const types = [...document.querySelectorAll('#types input:checked')].map(i => i.value);
+    if (!types.length) { alert('Choose at least one format.'); return; }
+    const go = document.getElementById('go');
+    const results = document.getElementById('results');
+    go.disabled = true; go.textContent = 'Generating…';
+    results.innerHTML = '<div class="empty">Drafting…</div>';
+    try {
+      const res = await fetch('/generate', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ brand, types, brief: brief() }),
+      });
+      const data = await res.json();
+      if (data.error) throw new Error(data.error);
+      results.innerHTML = '';
+      for (const d of data.drafts) {
+        const div = document.createElement('div');
+        div.className = 'draft';
+        const pre = document.createElement('pre');
+        pre.textContent = d.text;
+        const btn = document.createElement('button');
+        btn.className = 'copy'; btn.textContent = 'Copy';
+        btn.onclick = () => navigator.clipboard.writeText(d.text).then(()=>{ btn.textContent='Copied'; setTimeout(()=>btn.textContent='Copy',1200); });
+        const h3 = document.createElement('h3'); h3.textContent = d.contentTypeLabel;
+        const tag = document.createElement('div'); tag.className='tag'; tag.textContent = d.brandLabel + ' · ' + (d.mode === 'live' ? d.model : 'demo draft');
+        div.append(btn, h3, tag, pre);
+        results.append(div);
+      }
+    } catch (err) {
+      results.innerHTML = '<div class="empty">Error: ' + err.message + '</div>';
+    } finally {
+      go.disabled = false; go.textContent = 'Generate drafts';
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "moda-content-agent",
+  "version": "0.1.0",
+  "description": "Content production agent for Moda in Pelle & Shoon — turns a short brief into three on-brand first drafts (blog, promo email, product description).",
+  "type": "module",
+  "main": "src/generator.js",
+  "scripts": {
+    "generate": "node src/cli.js",
+    "serve": "node src/server.js",
+    "demo": "node src/cli.js --brief examples/brief-be-inspired.json --all"
+  },
+  "keywords": [
+    "content",
+    "ai",
+    "brand-voice",
+    "moda-in-pelle",
+    "shoon"
+  ],
+  "author": "Founder OS",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1"
+  }
+}

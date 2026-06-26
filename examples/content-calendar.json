@@ -1,0 +1,104 @@
+{
+  "description": "Simulated content calendar — the kind of weekly grid the team would plan, that the agent drafts from. Dates are illustrative for the demo.",
+  "items": [
+    {
+      "id": "cal-001",
+      "date": "2026-06-29",
+      "brand": "moda-in-pelle",
+      "type": "blog-post",
+      "title": "Tan Sandals",
+      "season": "SS26",
+      "goal": "Editorial that inspires summer styling and drives readers to new-in sandals",
+      "keyPoints": [
+        "Tan goes with everything from denim to occasionwear",
+        "Comfort by Design and Moda Foam for all-day wear",
+        "Wedge vs flat: choosing the right heel for the day",
+        "From holiday to garden party"
+      ],
+      "notes": "Lean into the British summer / holiday mood. Warm, encouraging tone."
+    },
+    {
+      "id": "cal-002",
+      "date": "2026-06-30",
+      "brand": "moda-in-pelle",
+      "type": "promo-email",
+      "title": "June Summer Sale",
+      "season": "SS26",
+      "goal": "Drive sale traffic and conversion",
+      "offer": "Up to 50% off + 3 FOR 2 event — use code 3FOR2. Free UK delivery over £70.",
+      "keyPoints": [
+        "Hundreds of styles reduced",
+        "Sandals, shoes, trainers, bags & accessories",
+        "Comfort-led new-season heroes included",
+        "Pay over time with Klarna"
+      ],
+      "notes": "Urgency without losing the affordable-luxury tone. Mention 3 FOR 2 clearly."
+    },
+    {
+      "id": "cal-003",
+      "date": "2026-07-01",
+      "brand": "moda-in-pelle",
+      "type": "product-description",
+      "title": "Prinia Tan Leather Heeled Sandal",
+      "product": "Prinia Tan Leather Heeled Sandal",
+      "season": "SS26",
+      "goal": "PDP that converts on a hero summer sandal",
+      "keyPoints": [
+        "Soft tan leather upper",
+        "Comfort sock footbed",
+        "Block heel for all-day stability",
+        "Day-to-night versatility"
+      ],
+      "notes": "£89.95. Reference real category: heeled sandals."
+    },
+    {
+      "id": "cal-004",
+      "date": "2026-07-02",
+      "brand": "shoon",
+      "type": "blog-post",
+      "title": "Easy Summer Trainers",
+      "season": "SS26",
+      "goal": "Lifestyle editorial for the Shoon audience",
+      "keyPoints": [
+        "Made to move from city to coast",
+        "Natural materials and tactile texture",
+        "Pairs with denim and linen",
+        "Comfort without compromise"
+      ],
+      "notes": "Shoon voice: relaxed, understated, 'Untamed' spirit."
+    },
+    {
+      "id": "cal-005",
+      "date": "2026-07-03",
+      "brand": "shoon",
+      "type": "product-description",
+      "title": "Abbee Brown Suede Trainer",
+      "product": "Abbee Brown Suede Trainer",
+      "season": "SS26",
+      "goal": "PDP that sells comfort and everyday versatility",
+      "keyPoints": [
+        "Soft brown suede upper",
+        "Moda Foam cushioned footbed",
+        "Lightweight, walkable sole",
+        "Works with denim, dresses and tailoring"
+      ],
+      "notes": "Shoon voice. £79.95."
+    },
+    {
+      "id": "cal-006",
+      "date": "2026-07-04",
+      "brand": "shoon",
+      "type": "promo-email",
+      "title": "Untamed Weekend",
+      "season": "SS26",
+      "goal": "Weekend lifestyle push",
+      "offer": "20% off selected Shoon — code WEEKEND. Ends Sunday.",
+      "keyPoints": [
+        "New-season comfort-led styles",
+        "Made to move",
+        "From city to coast"
+      ],
+      "notes": "Calm, understated urgency."
+    }
+  ]
+}

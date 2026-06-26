@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Content Studio — Moda in Pelle &amp; Shoon (simulated)</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#717171; --line:#e6e2dc; --bg:#f4f1ec; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; align-items:center; gap:14px; padding:16px 22px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  header h1 { margin:0; font-size:17px; font-weight:700; letter-spacing:.3px; }
+  header .sub { color:var(--muted); font-size:13px; }
+  .pill { padding:3px 10px; border-radius:999px; font-size:12px; border:1px solid var(--line); color:var(--muted); }
+  .sim { background:#fff4e5; border-color:#ffd9a8; color:#9a5b00; }
+  header .spacer { flex:1; }
+  button { font:inherit; cursor:pointer; }
+  .btn { padding:7px 12px; border:1px solid var(--line); background:#fff; border-radius:7px; }
+  .btn.dark { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .btn:disabled { opacity:.5; cursor:default; }
+  main { display:grid; grid-template-columns: 320px 1fr; gap:18px; padding:18px 22px; align-items:start; }
+  @media (max-width:1000px){ main{ grid-template-columns:1fr; } }
+  h2.section { font-size:12px; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); margin:0 0 10px; }
+
+  /* Calendar */
+  .calendar { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; position:sticky; top:78px; }
+  .cal-item { border:1px solid var(--line); border-radius:9px; padding:10px; margin-bottom:10px; }
+  .cal-item .row1 { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); }
+  .cal-item .title { font-weight:600; margin:3px 0 6px; font-size:14px; }
+  .brandtag { font-size:11px; padding:1px 7px; border-radius:999px; border:1px solid var(--line); }
+  .brandtag.mip { background:#f3ecdf; color:#7a5d2b; }
+  .brandtag.shoon { background:#eef0ee; color:#4a5a4a; }
+  .fmt { font-size:11px; color:var(--muted); }
+  .cal-item button { width:100%; margin-top:4px; }
+  .cal-item.done { opacity:.55; }
+
+  /* Destination board */
+  .board { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
+  @media (max-width:1200px){ .board{ grid-template-columns:1fr; } }
+  .col { background:var(--card); border:1px solid var(--line); border-radius:12px; min-height:120px; display:flex; flex-direction:column; }
+  .col .colhead { padding:12px 14px; border-bottom:1px solid var(--line); border-top:4px solid var(--accent,#888); border-radius:12px 12px 0 0; }
+  .col .colhead .sys { font-weight:700; font-size:13px; }
+  .col .colhead .lands { font-size:11px; color:var(--muted); }
+  .col .colhead .conn { font-size:11px; color:var(--muted); margin-top:3px; font-style:italic; }
+  .col .body { padding:12px; display:flex; flex-direction:column; gap:10px; }
+  .empty { color:#b3ada3; font-size:13px; text-align:center; padding:22px 8px; }
+
+  .draft { border:1px solid var(--line); border-radius:9px; padding:11px; background:#fff; }
+  .draft.new { animation:flash 1.1s ease; }
+  @keyframes flash { from{ background:#fff7e6; } to{ background:#fff; } }
+  .draft .dhead { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+  .draft .dtitle { font-weight:600; font-size:13px; flex:1; }
+  .status { font-size:11px; padding:2px 8px; border-radius:999px; }
+  .status.draft { background:#f0eee9; color:#6b6b6b; }
+  .status.approved { background:#e4f3e2; color:#2e7d32; }
+  .draft pre { white-space:pre-wrap; word-wrap:break-word; font:13px/1.45 inherit; margin:8px 0; max-height:170px; overflow:auto; background:#faf8f5; border:1px solid var(--line); border-radius:7px; padding:9px; }
+  .draft textarea { width:100%; min-height:150px; font:13px/1.45 inherit; border:1px solid var(--line); border-radius:7px; padding:9px; }
+  .draft .actions { display:flex; gap:7px; }
+  .draft .actions .btn { padding:5px 10px; font-size:12px; }
+  .meta { font-size:11px; color:#a8a297; margin-top:6px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Content Studio</h1>
+    <div class="sub">Moda in Pelle &amp; Shoon — one brief, three on-brand drafts, routed to where they belong</div>
+  </div>
+  <span class="spacer"></span>
+  <span class="pill sim">Simulated environment — no live system is touched</span>
+  <span class="pill" id="mode">…</span>
+  <button class="btn" id="genAll">Generate week</button>
+  <button class="btn" id="reset">Reset demo</button>
+</header>
+
+<main>
+  <section class="calendar">
+    <h2 class="section">Content calendar (planned)</h2>
+    <div id="cal"></div>
+  </section>
+
+  <section>
+    <h2 class="section">Destinations — drafts land here for review &amp; approval</h2>
+    <div class="board">
+      <div class="col" id="col-wordpress"><div class="colhead" data-accent></div><div class="body"></div></div>
+      <div class="col" id="col-shopify"><div class="colhead" data-accent></div><div class="body"></div></div>
+      <div class="col" id="col-email"><div class="colhead" data-accent></div><div class="body"></div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const COLS = {
+  wordpress: { el: 'col-wordpress', sys:'WordPress · "Be Inspired"', lands:'Posts → Drafts', conn:'Real: WordPress REST API → draft post', accent:'#21759b' },
+  shopify:   { el: 'col-shopify',   sys:'Shopify / Visualsoft · Product', lands:'Product → Description (unpublished)', conn:'Real: Shopify Admin API / CSV import', accent:'#7aa030' },
+  email:     { el: 'col-email',     sys:'Email platform · Campaign', lands:'Campaigns → Drafts', conn:'Real: Klaviyo / Dotdigital API → draft', accent:'#ff6900' },
+};
+let calendar = [];
+let generated = new Set();
+
+function esc(s){ return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+async function api(path, body){
+  const opt = body ? { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) } : {};
+  const r = await fetch(path, opt);
+  return r.json();
+}
+
+function initColumns(){
+  for (const [id, c] of Object.entries(COLS)){
+    const head = document.querySelector('#'+c.el+' .colhead');
+    head.style.setProperty('--accent', c.accent);
+    head.innerHTML = `<div class="sys">${c.sys}</div><div class="lands">${c.lands}</div><div class="conn">${c.conn}</div>`;
+  }
+}
+
+function brandClass(b){ return b === 'shoon' ? 'shoon' : 'mip'; }
+function brandShort(b){ return b === 'shoon' ? 'Shoon' : 'Moda'; }
+
+async function loadCalendar(){
+  const data = await api('/api/calendar');
+  calendar = data.items;
+  const el = document.getElementById('cal');
+  el.innerHTML = '';
+  for (const it of calendar){
+    const div = document.createElement('div');
+    div.className = 'cal-item' + (generated.has(it.id) ? ' done' : '');
+    div.id = 'cal-' + it.id;
+    div.innerHTML = `
+      <div class="row1"><span>${it.date}</span><span class="brandtag ${brandClass(it.brand)}">${brandShort(it.brand)}</span></div>
+      <div class="title">${esc(it.title)}</div>
+      <div class="fmt">${it.type.replace('-', ' ')}</div>
+      <button class="btn ${generated.has(it.id)?'':'dark'}" data-gen="${it.id}">${generated.has(it.id)?'Re-generate':'Generate draft'}</button>`;
+    el.appendChild(div);
+  }
+}
+
+function destColOf(contentType){
+  if (contentType === 'blog-post') return 'wordpress';
+  if (contentType === 'product-description') return 'shopify';
+  return 'email';
+}
+
+function draftCard(d, isNew){
+  const labels = { draft: d.destination.statusLabels?.draft || 'Draft', approved: d.destination.statusLabels?.approved || 'Approved' };
+  const statusLabel = d.status === 'approved' ? labels.approved : labels.draft;
+  const div = document.createElement('div');
+  div.className = 'draft' + (isNew ? ' new' : '');
+  div.id = d.id;
+  div.innerHTML = `
+    <div class="dhead">
+      <span class="brandtag ${brandClass(d.brand)}">${brandShort(d.brand)}</span>
+      <span class="dtitle">${esc(d.title || d.contentTypeLabel)}</span>
+      <span class="status ${d.status}">${statusLabel}</span>
+    </div>
+    <pre>${esc(d.text)}</pre>
+    <div class="actions">
+      <button class="btn" data-edit="${d.id}">Edit</button>
+      <button class="btn dark" data-approve="${d.id}" ${d.status==='approved'?'disabled':''}>${d.status==='approved'?'Approved ✓':'Approve'}</button>
+    </div>
+    <div class="meta">${d.mode === 'live' ? 'Generated by '+d.model : 'Demo draft (offline)'} · ${d.contentTypeLabel}</div>`;
+  return div;
+}
+
+async function refreshBoard(newId){
+  const { drafts } = await api('/api/drafts');
+  for (const c of Object.values(COLS)) document.querySelector('#'+c.el+' .body').innerHTML = '';
+  const counts = { wordpress:0, shopify:0, email:0 };
+  for (const d of drafts){
+    const col = destColOf(d.contentType);
+    counts[col]++;
+    document.querySelector('#'+COLS[col].el+' .body').appendChild(draftCard(d, d.id === newId));
+  }
+  for (const [col, c] of Object.entries(COLS)){
+    if (!counts[col]) document.querySelector('#'+c.el+' .body').innerHTML = '<div class="empty">No drafts yet — generate from the calendar.</div>';
+  }
+}
+
+document.addEventListener('click', async (e) => {
+  const gen = e.target.closest('[data-gen]');
+  if (gen){
+    gen.disabled = true; gen.textContent = 'Drafting…';
+    const id = gen.dataset.gen;
+    const res = await api('/api/generate-from-calendar', { id });
+    if (res.error){ alert(res.error); gen.disabled=false; return; }
+    generated.add(id);
+    await loadCalendar();
+    await refreshBoard(res.draft.id);
+    document.getElementById(res.draft.id)?.scrollIntoView({ behavior:'smooth', block:'center' });
+    return;
+  }
+  const ap = e.target.closest('[data-approve]');
+  if (ap){
+    await api('/api/approve', { id: ap.dataset.approve });
+    await refreshBoard();
+    return;
+  }
+  const ed = e.target.closest('[data-edit]');
+  if (ed){
+    const card = document.getElementById(ed.dataset.edit);
+    const pre = card.querySelector('pre');
+    if (card.querySelector('textarea')) return;
+    const ta = document.createElement('textarea');
+    ta.value = pre.textContent;
+    pre.replaceWith(ta);
+    ed.textContent = 'Save';
+    ed.dataset.save = ed.dataset.edit;
+    delete ed.dataset.edit;
+    return;
+  }
+  const sv = e.target.closest('[data-save]');
+  if (sv){
+    const card = document.getElementById(sv.dataset.save);
+    const ta = card.querySelector('textarea');
+    await api('/api/update', { id: sv.dataset.save, text: ta.value });
+    await refreshBoard();
+    return;
+  }
+});
+
+document.getElementById('genAll').addEventListener('click', async (e) => {
+  e.target.disabled = true; e.target.textContent = 'Generating…';
+  for (const it of calendar){
+    const res = await api('/api/generate-from-calendar', { id: it.id });
+    if (!res.error){ generated.add(it.id); }
+  }
+  await loadCalendar();
+  await refreshBoard();
+  e.target.disabled = false; e.target.textContent = 'Generate week';
+});
+
+document.getElementById('reset').addEventListener('click', async () => {
+  await api('/api/reset', {});
+  generated = new Set();
+  await loadCalendar();
+  await refreshBoard();
+});
+
+fetch('/status').then(r=>r.json()).then(d=>{
+  document.getElementById('mode').textContent = d.mode === 'live' ? 'Live · Anthropic API' : 'Demo mode · offline';
+});
+
+initColumns();
+loadCalendar().then(() => refreshBoard());
+</script>
+</body>
+</html>
